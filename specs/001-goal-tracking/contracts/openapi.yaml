@@ -1,0 +1,121 @@
+openapi: 3.0.3
+info:
+  title: Doit Goal Tracking API
+  version: 1.0.0
+  description: Local client-side contract for goal management.
+servers:
+  - url: https://localhost
+paths:
+  /goals/current:
+    get:
+      summary: List current goals
+      responses:
+        '200':
+          description: Current goals
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GoalList'
+  /goals/completed:
+    get:
+      summary: List completed goals
+      responses:
+        '200':
+          description: Completed goals
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GoalList'
+  /goals:
+    post:
+      summary: Create a new goal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GoalCreate'
+      responses:
+        '201':
+          description: Created goal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Goal'
+        '400':
+          description: Validation error
+  /goals/{goalId}/complete:
+    post:
+      summary: Mark a goal as completed
+      parameters:
+        - name: goalId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Updated goal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Goal'
+        '404':
+          description: Goal not found
+  /goals/{goalId}:
+    delete:
+      summary: Delete a goal
+      parameters:
+        - name: goalId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Deleted
+        '404':
+          description: Goal not found
+components:
+  schemas:
+    Goal:
+      type: object
+      required:
+        - id
+        - title
+        - endDate
+        - status
+        - createdAt
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        endDate:
+          type: string
+          format: date
+        status:
+          type: string
+          enum: [current, completed]
+        createdAt:
+          type: string
+          format: date-time
+        completedAt:
+          type: string
+          format: date-time
+          nullable: true
+    GoalCreate:
+      type: object
+      required:
+        - title
+        - endDate
+      properties:
+        title:
+          type: string
+        endDate:
+          type: string
+          format: date
+    GoalList:
+      type: array
+      items:
+        $ref: '#/components/schemas/Goal'

@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1d1b1a;
+  --color-ink-muted: #5c534c;
+  --color-sand: #f7f1e8;
+  --color-sand-deep: #e8dccb;
+  --color-card: #fff7ee;
+  --color-border: #d8c8b2;
+  --color-clay: #c38655;
+  --color-clay-strong: #a25533;
+  --color-moss: #2f6f5e;
+  --color-ember: #c14d36;
+}
+
+@layer base {
+  body {
+    @apply min-h-screen bg-sand text-ink antialiased;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}

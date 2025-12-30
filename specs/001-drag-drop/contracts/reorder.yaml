@@ -1,0 +1,54 @@
+openapi: 3.0.3
+info:
+  title: Drag and Drop Reorder Contract
+  version: 1.0.0
+  description: Internal contract for reordering goal and task lists (local persistence).
+paths:
+  /lists/{listId}/items/reorder:
+    post:
+      summary: Reorder an item within a list
+      parameters:
+        - name: listId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: listType
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [goals, tasks]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [itemId, toIndex]
+              properties:
+                itemId:
+                  type: string
+                toIndex:
+                  type: integer
+                  minimum: 0
+      responses:
+        "200":
+          description: Reorder successful
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [listId, listType, orderedItemIds]
+                properties:
+                  listId:
+                    type: string
+                  listType:
+                    type: string
+                    enum: [goals, tasks]
+                  orderedItemIds:
+                    type: array
+                    items:
+                      type: string
+        "400":
+          description: Invalid reorder request
